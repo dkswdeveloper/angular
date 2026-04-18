@@ -1,0 +1,14 @@
+<div class="user-details" [class.pink]="gender === 'female'">
+    <div>Id : {{id | number:'2.0' }} </div>
+    <div>Name : <input type="text" value="{{name}}" [readonly]="! editMode"></div>
+    <div>Age : {{age}}</div>
+    <div (mouseover)="highlight()" [class.highlighted]="highlighted">Address : {{address}}</div>
+    <div>Gender : {{gender}}</div>
+    <img [src]="pic" alt="Pic" width="50" height="60">
+    <button (click)="informParent()">Delete User</button>
+    <button (click)="toggleEditMode()">Edit</button>
+
+    <input type="text" [value]="like" (input)="changeValue($event)">
+    <input type="text" [(ngModel)]="like" placeholder="using ngModel for like">
+
+</div>

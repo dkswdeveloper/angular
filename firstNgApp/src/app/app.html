@@ -1,0 +1,15 @@
+<h1>My First Angular App</h1>
+<h2>{{title}} </h2>
+<h4>{{ today | date:'d/M/y'}} : {{ 4567800 | currency:'USD' }}</h4>
+<h4>{{ delayedData$ | async }} </h4>
+<h5>First User : {{ users[0] | json }}</h5>
+Enter the Title : <input type="text" [(ngModel)]="title">
+<div class="users-list">
+  @for(us of users ; track us.id)
+  {
+  <!-- <app-user-details name="{{us.name}}" [age]="us.age" address="{{us.address}}" gender="{{us.gender}}" pic="{{us.pic}}" /> -->
+  <app-user-details [userObject]="us" (onupdate)="parentAction($event)" />
+  }
+  <button (click)="showPrevious()">Previous</button> <button (click)="showNext()">Next</button>
+</div>
+<router-outlet />
